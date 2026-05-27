@@ -1,0 +1,441 @@
+HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scootlink Pro — Caixa-Preta Digital</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        
+        body {
+            background-color: #111a24;
+            color: #ecf0f1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #3498db;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .card {
+            background: #1c2a38;
+            width: 100%;
+            max-width: 430px;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            border: 1px solid #2c3d50;
+        }
+
+        h2 { text-align: center; font-size: 1.3rem; margin-bottom: 6px; color: #fff; }
+        .subtitle { text-align: center; font-size: 0.8rem; color: #95a5a6; margin-bottom: 20px; }
+
+        .form-group { margin-bottom: 14px; text-align: left; }
+        .form-row { display: flex; gap: 10px; }
+        label { display: block; font-size: 0.8rem; color: #bdc3c7; margin-bottom: 4px; }
+        
+        input, select {
+            width: 100%;
+            padding: 11px 14px;
+            background: #2c3e50;
+            border: 1px solid #3d566e;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        input:focus { border-color: #3498db; }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #2ecc71;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+        .btn:hover { background: #27ae60; }
+
+        .tela { display: none; }
+
+        /* Espaço de Avisos e Notificações Municipais/Seguros */
+        .notice-box {
+            background: #2980b9;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: left;
+            font-size: 0.85rem;
+            border-left: 5px solid #fff;
+            animation: pulse 2s infinite;
+        }
+        .notice-title { font-weight: bold; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+        
+        /* Grid de Medidores */
+        .grid-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .stat-card {
+            background: #2c3e50;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .stat-card span { font-size: 0.75rem; color: #bdc3c7; display: block; margin-bottom: 4px; }
+        .stat-card strong { font-size: 1.2rem; color: #fff; }
+
+        .status-box {
+            background: #2c3e50;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            border-left: 6px solid #2ecc71;
+        }
+        .status-box.perigo { border-left-color: #e74c3c; background: #3a2226; }
+        
+        .plate-badge {
+            background: #ecf0f1;
+            color: #1a252f;
+            font-weight: bold;
+            padding: 3px 12px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 5px;
+            font-family: monospace;
+            letter-spacing: 1px;
+            border: 2px solid #1a252f;
+        }
+
+        /* Histórico */
+        .history-container { text-align: left; margin-top: 15px; }
+        .history-header { font-size: 0.8rem; color: #95a5a6; margin-bottom: 6px; text-transform: uppercase; }
+        .log-list { background: #111a24; padding: 8px; border-radius: 8px; max-height: 150px; overflow-y: auto; border: 1px solid #2c3d50; }
+        .log-item { padding: 8px; border-bottom: 1px solid #1c2a38; color: #2ecc71; font-size: 0.8rem; display: flex; justify-content: space-between; border-left: 3px solid #2ecc71; background: rgba(46, 204, 113, 0.03); margin-bottom: 4px; border-radius: 4px; }
+        .log-item.infracao { color: #e74c3c; font-weight: bold; border-left-color: #e74c3c; background: rgba(231, 76, 60, 0.05); }
+        .log-time { color: #7f8c8d; font-size: 0.75rem; }
+
+        /* Pagamento */
+        .how-it-works { background: #2c3e50; padding: 12px; border-radius: 8px; font-size: 0.8rem; line-height: 1.4; color: #bdc3c7; margin-bottom: 15px; }
+        .payment-methods { display: flex; gap: 10px; margin: 12px 0; }
+        .method-card { flex: 1; background: #2c3e50; padding: 12px; border-radius: 6px; text-align: center; font-size: 0.85rem; cursor: pointer; border: 2px solid transparent; }
+        .method-card.active { border-color: #3498db; background: #2980b9; }
+
+        .demo-panel {
+            background: #141f2b;
+            padding: 12px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px dashed #34495e;
+        }
+        .demo-title { font-size: 0.75rem; color: #7f8c8d; text-align: center; margin-bottom: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="brand">NEURAORB — URBAN INTELLIGENCE</div>
+
+    <div class="card">
+        
+        <div id="telaCadastro" class="tela">
+            <h2>Cadastro Scootlink</h2>
+            <p class="subtitle">Insira os dados cadastrais para emissão da placa</p>
+            
+            <div class="form-group">
+                <label>Nome do Responsável (Pai/Mãe):</label>
+                <input type="text" id="nomePai" placeholder="Nome completo do adulto">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="flex: 1.2;">
+                    <label>CPF do Responsável:</label>
+                    <input type="text" id="cpfPai" placeholder="000.000.000-00">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>WhatsApp do Pai:</label>
+                    <input type="tel" id="whatsPai" placeholder="(19) 99999-9999">
+                </div>
+            </div>
+
+            <hr style="border-color: #2c3d50; margin: 10px 0;">
+
+            <div class="form-group">
+                <label>Nome do Adolescente (Condutor):</label>
+                <input type="text" id="nomeMenor" placeholder="Nome do menor de idade">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                    <label>Idade do Menor:</label>
+                    <input type="number" id="idadeMenor" placeholder="14">
+                </div>
+                <div class="form-group" style="flex: 1.5;">
+                    <label>Placa da Scooter:</label>
+                    <input type="text" id="placaScooter" placeholder="Ex: AHJ-3407" style="text-transform: uppercase;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Modelo / Marca do Scooter:</label>
+                <input type="text" id="modeloScooter" placeholder="Ex: Xiaomi Pro 2 / Foston">
+            </div>
+
+            <button class="btn" onclick="salvarCadastroCompleto()">Avançar para Licenciamento</button>
+        </div>
+
+        <div id="telaPagamento" class="tela">
+            <h2>Ativação da Caixa-Preta</h2>
+            <p class="subtitle">Licenciamento de Trânsito Residencial</p>
+            
+            <div class="how-it-works" style="text-align: left;">
+                <p><strong>Como funciona o monitoramento pós-uso?</strong></p>
+                <p style="margin-top: 4px;">• O smartphone grava os picos de velocidade de forma offline na rua.</p>
+                <p style="margin-top: 2px;">• Limite de Segurança Nacional: <strong>32 km/h</strong>.</p>
+                <p style="margin-top: 2px;">• Histórico protegido contra exclusões, pronto para auditoria dos pais e checagem da Guarda Municipal.</p>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 12px;">
+                <span style="font-size: 0.85rem; color: #bdc3c7;">Assinatura Recorrente</span><br>
+                <strong style="font-size: 1.5rem; color: #2ecc71;">R$ 29,90 / mês</strong>
+            </div>
+
+            <div class="payment-methods">
+                <div class="method-card active" id="methodPix" onclick="selecionarMetodo('pix')">📱 PIX</div>
+                <div class="method-card" id="methodCard" onclick="selecionarMetodo('card')">💳 Cartão</div>
+            </div>
+
+            <div id="areaPix" style="text-align: center; padding: 10px; background: #2c3e50; border-radius: 6px; font-size: 0.8rem; margin-bottom: 12px;">
+                Copia e Cola Pix da Neuraorb:<br>
+                <span style="color: #3498db; font-family: monospace; display: block; margin-top: 4px; overflow: hidden; text-overflow: ellipsis;">00020101021126340014br.gov.bcb.pix...</span>
+            </div>
+
+            <div id="areaCartao" style="display: none; margin-bottom: 12px;">
+                <input type="text" placeholder="Número do Cartão" style="margin-bottom: 6px;">
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" placeholder="MM/AA">
+                    <input type="text" placeholder="CVC">
+                </div>
+            </div>
+
+            <button class="btn" onclick="confirmarPagamento()">Ativar e Vincular Placa</button>
+        </div>
+
+        <div id="telaMonitoramento" class="tela">
+            <h2>Painel de Auditoria Urbana</h2>
+            <p class="subtitle" id="boasVindas">Carregando...</p>
+            
+            <div class="notice-box" id="centralAvisos">
+                <div class="notice-title" id="avisoTitulo">📢 INFORME SCOOTLINK</div>
+                <div id="avisoTexto">Conexão estabelecida. Sistema pronto para receber informativos municipais e alertas de segurança.</div>
+            </div>
+
+            <div class="status-box" id="statusBox">
+                <span style="font-size: 0.75rem; color: #bdc3c7;">VEÍCULO OFICIAL LICENCIADO</span><br>
+                <div class="plate-badge" id="exibirPlaca">AAA-0000</div>
+                <div id="statusTexto" style="margin-top: 10px; font-weight: bold; color: #2ecc71; font-size: 0.9rem;">✓ Status Operacional: Regular</div>
+            </div>
+
+            <div class="grid-stats">
+                <div class="stat-card">
+                    <span>Infrações do Dia</span>
+                    <strong id="cardInfracoes" style="color: #2ecc71;">0</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Velocidade Máxima</span>
+                    <strong id="cardVelMax">19 km/h</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Distância Total</span>
+                    <strong id="cardDistancia">3.8 km</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Bateria do Celular</span>
+                    <strong style="color: #f1c40f;">92%</strong>
+                </div>
+            </div>
+
+            <div class="history-container">
+                <div class="history-header">Histórico de Auditoria Geral (CONTRAN):</div>
+                <div class="log-list" id="logAuditoria"></div>
+            </div>
+
+            <div class="demo-panel">
+                <div class="demo-title">🎛️ CONTROLES DE DEMONSTRAÇÃO (DIA 30)</div>
+                <button class="btn" style="background: #e67e22; font-size: 0.8rem; padding: 8px;" onclick="simularVelocidadeExcessiva()">Simular Excesso (+32km/h)</button>
+                <button class="btn" style="background: #e74c3c; font-size: 0.8rem; padding: 8px;" onclick="enviarAlertaRoubo()">Simular Comunicado de Roubo</button>
+                <button class="btn" style="background: #9b59b6; font-size: 0.8rem; padding: 8px;" onclick="enviarAlertaCinema()">Simular Eventos / Cinema</button>
+                <button class="btn" style="background: #34495e; font-size: 0.8rem; padding: 8px;" onclick="enviarAlertaSeguradora()">Simular Parceria Seguradora</button>
+                <button class="btn" style="background: #7f8c8d; font-size: 0.8rem; padding: 8px; margin-top: 12px;" onclick="limparSistema()">Reset Geral de Fábrica</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            verificarFluxoUsuario();
+        });
+
+        function verificarFluxoUsuario() {
+            const cadastrado = localStorage.getItem('scootlink_cadastro_completo');
+            const pago = localStorage.getItem('scootlink_pago');
+            
+            if (cadastrado === 'sim' && pago === 'sim') {
+                mudarTela('telaMonitoramento');
+                document.getElementById('boasVindas').innerText = "Condutor: " + localStorage.getItem('scootlink_nome_menor') + " (" + localStorage.getItem('scootlink_modelo') + ")";
+                document.getElementById('exibirPlaca').innerText = localStorage.getItem('scootlink_placa_veiculo');
+                
+                document.getElementById('logAuditoria').innerHTML = '';
+                adicionarLog("14:15", "Ponto A - Centro", "Monitoramento residencial iniciado", "19 km/h", false);
+            } else if (cadastrado === 'sim' && pago !== 'sim') {
+                mudarTela('telaPagamento');
+            } else {
+                mudarTela('telaCadastro');
+            }
+        }
+
+        function mudarTela(idTela) {
+            document.getElementById('telaCadastro').style.display = 'none';
+            document.getElementById('telaPagamento').style.display = 'none';
+            document.getElementById('telaMonitoramento').style.display = 'none';
+            
+            const telaAlvo = document.getElementById(idTela);
+            if(telaAlvo) telaAlvo.style.display = 'block';
+        }
+
+        function salvarCadastroCompleto() {
+            const nomePai = document.getElementById('nomePai').value.trim();
+            const cpfPai = document.getElementById('cpfPai').value.trim();
+            const whats = document.getElementById('whatsPai').value.trim();
+            const nomeMenor = document.getElementById('nomeMenor').value.trim();
+            const idade = document.getElementById('idadeMenor').value.trim();
+            const placa = document.getElementById('placaScooter').value.trim().toUpperCase();
+            const modelo = document.getElementById('modeloScooter').value.trim();
+
+            if (!nomePai || !cpfPai || !whats || !nomeMenor || !idade || !placa || !modelo) {
+                alert("Por favor, preencha todos os campos do licenciamento.");
+                return;
+            }
+
+            localStorage.setItem('scootlink_nome_pai', nomePai);
+            localStorage.setItem('scootlink_cpf_pai', cpfPai);
+            localStorage.setItem('scootlink_whats_pai', whats);
+            localStorage.setItem('scootlink_nome_menor', nomeMenor);
+            localStorage.setItem('scootlink_idade_menor', idade);
+            localStorage.setItem('scootlink_placa_veiculo', placa);
+            localStorage.setItem('scootlink_modelo', modelo);
+            localStorage.setItem('scootlink_cadastro_completo', 'sim');
+
+            verificarFluxoUsuario();
+        }
+
+        function selecionarMetodo(metodo) {
+            if (metodo === 'pix') {
+                document.getElementById('methodPix').className = "method-card active";
+                document.getElementById('methodCard').className = "method-card";
+                document.getElementById('areaPix').style.display = "block";
+                document.getElementById('areaCartao').style.display = "none";
+            } else {
+                document.getElementById('methodCard').className = "method-card active";
+                document.getElementById('methodPix').className = "method-card";
+                document.getElementById('areaPix').style.display = "none";
+                document.getElementById('areaCartao').style.display = "block";
+            }
+        }
+
+        function confirmarPagamento() {
+            localStorage.setItem('scootlink_pago', 'sim');
+            alert("Plano de R$ 29,90/mês ativado com sucesso!");
+            verificarFluxoUsuario();
+        }
+
+        function adicionarLog(horario, ponto, mensagem, velocidade, isInfracao) {
+            const lista = document.getElementById('logAuditoria');
+            if(lista) {
+                const item = document.createElement('div');
+                item.className = `log-item ${isInfracao ? 'infracao' : ''}`;
+                item.innerHTML = `
+                    <div>
+                        <span class="log-time">[${horario}]</span> <strong>${ponto}</strong><br>
+                        <span style="font-size:0.75rem; opacity:0.8;">${mensagem}</span>
+                    </div>
+                    <div style="align-self: center; font-weight: bold;">${velocidade}</div>
+                `;
+                lista.insertBefore(item, lista.firstChild);
+            }
+        }
+
+        /* FUNÇÕES DE COMUNICAÇÃO DINÂMICA (SUA NOVA IDEIA) */
+        function enviarAlertaRoubo() {
+            const box = document.getElementById('centralAvisos');
+            box.style.background = "#c0392b";
+            box.style.borderLeftColor = "#fff";
+            document.getElementById('avisoTitulo').innerText = "🚨 ALERTA DE SEGURANÇA / GCM";
+            document.getElementById('avisoTexto').innerText = "ATENÇÃO: Scooter Foston preta furtada na Av. Principal. Se avistar a placa GCM-0922, notifique as autoridades via app.";
+        }
+
+        function enviarAlertaCinema() {
+            const box = document.getElementById('centralAvisos');
+            box.style.background = "#8e44ad";
+            box.style.borderLeftColor = "#f1c40f";
+            document.getElementById('avisoTitulo').innerText = "🎬 CIRCUITO CULTURAL / SOCORRO";
+            document.getElementById('avisoTexto').innerText = "Cine Cavaliere: Estreia hoje o novo filme de ação às 19:30 e 21:45. Vá de scooter e utilize o estacionamento monitorado gratuito.";
+        }
+
+        function enviarAlertaSeguradora() {
+            const box = document.getElementById('centralAvisos');
+            box.style.background = "#27ae60";
+            box.style.borderLeftColor = "#fff";
+            document.getElementById('avisoTitulo').innerText = "🛡️ PARCERIA: PORTO SEGURO";
+            document.getElementById('avisoTexto').innerText = "Proteja o veículo do seu filho! Usuários ativos Scootlink têm 15% de desconto no seguro contra roubo e acidentes terceiros. Clique para cotar.";
+        }
+
+        function simularVelocidadeExcessiva() {
+            document.getElementById('statusBox').className = "status-box perigo";
+            document.getElementById('statusTexto').innerText = "⚠️ VIOLAÇÃO DE DIRETRIZES (LIMITE 32KM/H)";
+            document.getElementById('statusTexto').style.color = "#e74c3c";
+            
+            const cardInf = document.getElementById('cardInfracoes');
+            cardInf.innerText = "1";
+            cardInf.style.color = "#e74c3c";
+            
+            document.getElementById('cardVelMax').innerText = "35 km/h";
+            document.getElementById('cardVelMax').style.color = "#e74c3c";
+            document.getElementById('cardDistancia').innerText = "5.2 km";
+
+            const agora = new Date();
+            const horaFormatada = agora.getHours() + ":" + (agora.getMinutes()<10?'0':'') + agora.getMinutes();
+            
+            adicionarLog(horaFormatada, "Av. das Palmeiras", "ALERTA: Velocidade Crítica acima de 32 km/h detectada.", "35 km/h", true);
+        }
+
+        function limparSistema() {
+            const senha = prompt("Digite a senha master do Responsável Legal para formatar o dispositivo:");
+            if (senha !== null) {
+                localStorage.clear();
+                alert("Dados redefinidos.");
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
